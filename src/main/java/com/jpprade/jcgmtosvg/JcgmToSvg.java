@@ -1,5 +1,6 @@
 package com.jpprade.jcgmtosvg;
 
+import com.jpprade.jcgmtosvg.extension.OriginalJpegImageHandler;
 import com.jpprade.jcgmtosvg.extension.SVGGraphics2DHS;
 import net.sf.jcgm.core.CGMDisplay;
 import net.sf.jcgm.core.Command;
@@ -60,6 +61,7 @@ public class JcgmToSvg {
 	 * - hotSpotRegex: Filter Restricted text hotspots based on a regular expression
 	 * - hotSpotLink: Add a specific link to the Restricted text hotspot
 	 * - hotSpotColor: Specify the color of the hotSpot (format: rgba(r, g, b, a))
+	 * - preserveOriginalJpeg: Embed original JPEG tile bytes instead of PNG (Boolean, default false)
 	 */
 	public static void convert(InputStream is, OutputStream os, Map<String, Object> options) throws SVGGraphics2DIOException {
 		logger.debug("Start of CGM file to SVG conversion with the options:{}.", options.toString());
@@ -72,6 +74,9 @@ public class JcgmToSvg {
 		SVGPainter svgPainter = new SVGPainter();
 		
 		SVGGeneratorContext ctx = SVGGeneratorContext.createDefault(document);
+		if (Boolean.TRUE.equals(options.get("preserveOriginalJpeg"))) {
+			ctx.setImageHandler(new OriginalJpegImageHandler());
+		}
 		
 		CGM4SVG cgm;
 		try {
